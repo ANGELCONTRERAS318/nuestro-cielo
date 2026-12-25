@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Cielo — Para Cielo, de Miguelangel</title>
+  <meta name="description" content="Nuestro Cielo: recuerdos, fotos, música y vales de amor para Cielo, con todo el amor de Miguelangel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Interactive Starry Night Canvas -->
+  <canvas id="star-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sealed Midnight & Gold Envelope Intro -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Abrir regalo para Cielo">
+    <p class="intro-eyebrow">✦ Bajo el mismo cielo desde el 6 de junio ✦</p>
+    <h1 class="intro-title">Para <span>Cielo</span></h1>
+
+    <button id="envelope-btn" class="envelope-btn" aria-label="Toca para abrir tu carta y fotos">
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal" aria-hidden="true">✦</div>
+    </button>
+
+    <p class="intro-hint">Toca el sello dorado para abrir tu regalo</p>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">✦ Nuestro Cielo · Desde el 6 de junio ✦</div>
+          <h1 class="hero-title">
+            Miguelangel <span class="amp">&amp;</span> Cielo
+          </h1>
+          <p class="hero-subtitle">
+            Dicen que el cielo está lleno de estrellas, pero desde aquel 6 de junio mi cielo favorito tiene tu nombre, tu sonrisa y cada momento que vivimos juntos.
+          </p>
+          <div class="hero-actions">
+            <a href="#galeria" class="btn btn-primary">Ver nuestras fotos ✦</a>
+            <a href="#vales" class="btn btn-outline">Tus vales de amor ♥</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-stack">
+          <figure class="hero-polaroid-back" aria-hidden="true">
+            <img src="photos/foto_29.jpg" alt="" />
+          </figure>
+          <figure class="hero-polaroid">
+            <img id="hero-photo" src="photos/foto_13.jpg" alt="Miguelangel y Cielo" />
+            <figcaption class="hero-polaroid-caption">Tú y yo, mi Cielo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONSTELLATION & LIVE COUNTER -->
+    <section id="tiempo">
+      <div class="container">
+        <div class="glass-card">
+          <div class="constellation-banner">
+            <div class="star-medallion" aria-hidden="true">
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="90" stroke="rgba(230,195,135,0.28)" stroke-dasharray="3 5" />
+                <circle cx="100" cy="100" r="68" stroke="rgba(230,195,135,0.16)" />
+                <!-- Heart-inspired constellation lines -->
+                <path d="M100 148 L60 108 L52 76 L76 58 L100 78 L124 58 L148 76 L140 108 Z" stroke="rgba(230,195,135,0.62)" stroke-width="1.2" />
+                <path d="M76 58 L100 105 L124 58" stroke="rgba(217,124,147,0.45)" stroke-width="1" />
+                <!-- Stars -->
+                <circle cx="100" cy="148" r="3.4" fill="#f7dfb2" />
+                <circle cx="60" cy="108" r="2.6" fill="#f7dfb2" />
+                <circle cx="52" cy="76" r="3" fill="#ffdce5" />
+                <circle cx="76" cy="58" r="3.2" fill="#f7dfb2" />
+                <circle cx="100" cy="78" r="3.6" fill="#f7dfb2" />
+                <circle cx="124" cy="58" r="3.2" fill="#f7dfb2" />
+                <circle cx="148" cy="76" r="3" fill="#ffdce5" />
+                <circle cx="140" cy="108" r="2.6" fill="#f7dfb2" />
+                <circle cx="100" cy="105" r="2.2" fill="#d97c93" />
+                <!-- Tiny ambient stars -->
+                <circle cx="38" cy="128" r="1.2" fill="#fff" opacity="0.7" />
+                <circle cx="162" cy="124" r="1.3" fill="#fff" opacity="0.7" />
+                <circle cx="100" cy="34" r="1.5" fill="#f7dfb2" opacity="0.85" />
+                <circle cx="42" cy="52" r="1.1" fill="#fff" opacity="0.6" />
+                <circle cx="158" cy="48" r="1.2" fill="#fff" opacity="0.6" />
+              </svg>
+            </div>
+            <div class="constellation-copy">
+              <p class="section-kicker" style="margin-bottom: 6px;">Constelación del 6 de Junio</p>
+              <h3>Nuestro tiempo juntos</h3>
+              <p>
+                Cada día desde el 6 de junio ha sido una estrella nueva en nuestra historia. Y cada 6 de mes volvemos a celebrar lo bonito que es elegirnos.
+              </p>
+            </div>
+          </div>
+
+          <div class="counter-grid" aria-live="polite">
+            <div class="counter-unit">
+              <div class="counter-value" id="c-months">0</div>
+              <div class="counter-label">Meses</div>
+            </div>
+            <div class="counter-unit">
+              <div class="counter-value" id="c-days">0</div>
+              <div class="counter-label">Días</div>
+            </div>
+            <div class="counter-unit">
+              <div class="counter-value" id="c-hours">0</div>
+              <div class="counter-label">Horas</div>
+            </div>
+            <div class="counter-unit">
+              <div class="counter-value" id="c-minutes">0</div>
+              <div class="counter-label">Minutos</div>
+            </div>
+            <div class="counter-unit">
+              <div class="counter-value" id="c-seconds">0</div>
+              <div class="counter-label">Segundos</div>
+            </div>
+          </div>
+          <div class="anniversary-note-wrap">
+            <div class="anniversary-note" id="next-anniversary">
+              ✦ Próximo 6 de mes muy pronto
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC SECTION -->
+    <section id="musica">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Nuestra Banda Sonora</p>
+          <h2 class="section-title">Dale play mientras recorres nuestro cielo</h2>
+          <p class="section-desc">
+            Dos canciones pensadas para ti: elige entre Morat o Reik y acompáñame a revivir nuestros recuerdos.
+          </p>
+        </div>
+
+        <div class="glass-card music-card">
+          <div class="music-tabs" role="tablist" aria-label="Elegir canción">
+            <button class="music-tab active" data-video="OukQDrJ7QRQ" data-title="Aprender a Quererte — Morat" role="tab" aria-selected="true">
+              ♪ Morat · Aprender a Quererte
+            </button>
+            <button class="music-tab" data-video="snFhcHHdzT0" data-title="Creo en Ti — Reik" role="tab" aria-selected="false">
+              ♪ Reik · Creo en Ti
+            </button>
+          </div>
+          <div class="music-frame-wrap">
+            <iframe
+              id="music-iframe"
+              src="https://www.youtube.com/embed/OukQDrJ7QRQ?rel=0"
+              title="Aprender a Quererte — Morat"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="carta">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">De Mi Corazón Para Ti</p>
+          <h2 class="section-title">Una carta para mi Cielo</h2>
+        </div>
+
+        <article class="glass-card letter-card">
+          <h3 class="letter-greeting">Mi querida Cielo,</h3>
+          <div class="letter-body">
+            <p>
+              Si miro atrás desde aquel 6 de junio, me doy cuenta de que mis recuerdos favoritos tienen algo en común: siempre estás tú. Desde tomarnos de la mano caminando juntos, cruzar puentes y montañas, regalarte florecitas del camino o sonreír bajo las luces de Navidad, contigo cualquier plan se vuelve magia.
+            </p>
+            <p>
+              Amo tu forma de abrazarme, la paz que siento cuando apoyas tu cabeza en mí, y esa sonrisa tuya que logra iluminar hasta el día más nublado. No importa dónde estemos: si estamos juntos, ya estoy en mi lugar favorito.
+            </p>
+            <p>
+              Quise crear este pequeño universo llamado <em>Nuestro Cielo</em> para que, cada vez que escanees esta tarjetita, recuerdes que eres mi persona favorita, mi mejor aventura y el motivo por el que cada 6 de mes se siente tan especial.
+            </p>
+          </div>
+          <div class="letter-signature">
+            <p class="closing">Con todo mi amor, hoy y siempre,</p>
+            <p class="name">Miguelangel</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LOVE COUPONS -->
+    <section id="vales">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Regalos Canjeables</p>
+          <h2 class="section-title">Tus Vales de Amor</h2>
+          <p class="section-desc">
+            Toca cualquier vale cuando quieras hacerlo realidad (sin fecha de vencimiento, válidos todos los días).
+          </p>
+        </div>
+
+        <div id="coupons-grid" class="coupons-grid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE REASONS -->
+    <section id="motivos">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Estrellas de Mi Cielo</p>
+          <h2 class="section-title">Razones por las que te amo</h2>
+        </div>
+
+        <div class="glass-card reasons-box">
+          <div class="reason-display">
+            <p id="reason-text" class="reason-text">
+              “Porque tu sonrisa tiene el poder de iluminar cualquiera de mis días.”
+            </p>
+          </div>
+          <button id="next-reason-btn" class="btn btn-primary">
+            Descubrir otra estrella ✦
+          </button>
+          <p id="reason-counter" class="reason-counter">Estrella 1 de 12</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER PHOTO GALLERY -->
+    <section id="galeria">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Álbum Goals · Mayo a Diciembre</p>
+          <h2 class="section-title">Nuestra Historia en Fotos</h2>
+          <p class="section-desc">
+            Empezando por nuestras fotos favoritas juntos. Toca cualquier recuerdo para verlo en grande.
+          </p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <button class="filter-pill active" data-filter="all">Todos los capítulos</button>
+          <button class="filter-pill" data-filter="nosotros">Tú y yo ♥</button>
+          <button class="filter-pill" data-filter="aventuras">Aventuras</button>
+          <button class="filter-pill" data-filter="diciembre">Noches mágicas</button>
+          <button id="slideshow-btn" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.88rem;">▶ Presentación</button>
+        </div>
+
+        <div id="chapters-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-script">Te amo hasta el cielo y de regreso</p>
+    <p class="footer-sub">Hecho especialmente para Cielo por Miguelangel · Desde el 6 de junio ✦</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos">
+    <button id="lb-close" class="lightbox-close" aria-label="Cerrar">✕</button>
+    <button id="lb-prev" class="lightbox-nav lightbox-prev" aria-label="Foto anterior">‹</button>
+    <div class="lightbox-img-wrap">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <p id="lb-caption" class="lightbox-caption"></p>
+    <p id="lb-counter" class="lightbox-counter"></p>
+    <button id="lb-next" class="lightbox-nav lightbox-next" aria-label="Siguiente foto">›</button>
+  </div>
+
+  <script src="photos-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

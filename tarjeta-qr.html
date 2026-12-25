@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjeta QR imprimible — Nuestro Cielo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0d1226;
+      color: #f9f3eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      margin: 0;
+    }
+    .controls {
+      background: rgba(24, 29, 56, 0.9);
+      border: 1px solid rgba(230, 195, 135, 0.35);
+      padding: 20px 24px;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .controls h1 {
+      font-family: 'Cormorant Garamond', serif;
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      color: #f7dfb2;
+    }
+    .controls p {
+      font-size: 0.9rem;
+      color: #d7cdd6;
+      margin: 0 0 14px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="url"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(230, 195, 135, 0.45);
+      background: #0b0f21;
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #f7dfb2, #cfa059);
+      color: #16101d;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(230, 195, 135, 0.38);
+    }
+    .gift-card {
+      width: 340px;
+      background: radial-gradient(circle at 50% 20%, #1d2448 0%, #0d1124 75%);
+      border-radius: 20px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid #e6c387;
+      color: #f9f3eb;
+    }
+    .gift-card .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #e6c387;
+      margin-bottom: 6px;
+    }
+    .gift-card .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #f7dfb2;
+      margin: 0 0 6px;
+      line-height: 1.1;
+    }
+    .gift-card .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #dfd5dd;
+      margin: 0 0 22px;
+    }
+    .qr-box {
+      background: #fff;
+      display: inline-block;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #e6c387;
+      margin-bottom: 18px;
+    }
+    .qr-box img {
+      display: block;
+      width: 190px;
+      height: 190px;
+    }
+    .gift-card .footer {
+      font-size: 0.82rem;
+      color: #c8bdd0;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      .gift-card { box-shadow: none; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <h1>Tarjeta QR — Nuestro Cielo</h1>
+    <p>Pega el enlace público de tu página y haz clic en <strong>Imprimir tarjeta</strong> para meterla en el regalo de Cielo.</p>
+    <div class="input-row">
+      <input id="url-input" type="url" placeholder="https://angelcontreras318.github.io/nuestro-cielo/" value="https://angelcontreras318.github.io/nuestro-cielo/" />
+      <button id="update-btn">Actualizar QR</button>
+      <button class="secondary" onclick="window.print()">Imprimir tarjeta</button>
+    </div>
+  </div>
+
+  <div class="gift-card">
+    <div class="kicker">✦ Escanea con tu cámara ✦</div>
+    <div class="title">Para Cielo</div>
+    <div class="subtitle">Guardé nuestro pequeño universo para ti</div>
+    <div class="qr-box">
+      <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&color=11162c&bgcolor=ffffff&data=https%3A%2F%2Fangelcontreras318.github.io%2Fnuestro-cielo%2F" alt="Código QR para Cielo" />
+    </div>
+    <div class="footer">Con amor, Miguelangel · Desde el 6 de junio ✦</div>
+  </div>
+
+  <script>
+    const input = document.getElementById('url-input');
+    const qrImg = document.getElementById('qr-img');
+    document.getElementById('update-btn').addEventListener('click', () => {
+      const val = input.value.trim();
+      if (!val) return;
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&color=11162c&bgcolor=ffffff&data=' + encodeURIComponent(val);
+    });
+  </script>
+</body>
+</html>
